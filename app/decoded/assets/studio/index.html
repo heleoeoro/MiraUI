@@ -23,7 +23,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .item{padding:8px 0}.item button{font-size:13px;padding:7px 11px}.note{margin:10px 6px;font-size:13px}
 </style>
 <h2>Animation Studio</h2>
-<div class=seg><button id=mo>Open app</button><button id=mc>Close app</button></div>
+<div class=seg id=tabs style="position:static;margin-bottom:10px"><button data-t=studio class=on>Animate</button><button data-t=prof>Profiles</button><button data-t=fb>Feedback</button></div>
+<div id=t-studio><div class=seg><button id=mo>Open app</button><button id=mc>Close app</button></div>
 <div class=card><div class=phones><div class=ph><small id=la></small><i id=a></i></div><div class=ph id=pb hidden><small id=lb></small><i id=b></i></div></div>
 <div class=center><button id=replay class=on>▶ Replay</button><button id=pause>Pause</button><button id=stop>Reset view</button></div>
 <select id=cmp></select><div class=note>The preview is an approximation. Check the final feel by opening an app.</div></div>
@@ -35,6 +36,25 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 <details><summary>Advanced</summary><div><div class=row id=info></div><button id=copy>Copy to other mode</button><button id=reset>Reset this mode</button><button id=all>Reset all settings</button></div></details>
 <button id=undo>↶ Undo</button>
 <div class=note>Changes save automatically and apply to the next app you open or close. Your own presets are kept.</div>
+</div>
+<div id=t-prof hidden>
+<h3>Animation profiles</h3><div class=card><div id=profs></div></div>
+<div class=card><div class=row><input type=text id=prname maxlength=24 placeholder="Profile name"><button id=prsave>Save current as profile</button></div></div>
+<details><summary>Export or import a profile</summary><div><textarea id=pio></textarea><button id=pimp>Import</button><span class=note id=pmsg></span></div></details>
+<div class=note>A profile holds Open and Close animation, card height and Control Center pull-down. Other launcher settings stay as they are.</div>
+</div>
+<div id=t-fb hidden>
+<h3>New feedback</h3><div class=card>
+<div class=row><select id=ftype><option>Bug report</option><option>Feature request</option><option>General feedback</option><option>Rating</option></select>
+<div id=rate hidden><select id=farea><option>Control Center</option><option>App drawer</option><option>Animation Studio</option><option>Wallpaper effects</option><option>Gesture responsiveness</option><option>Overall performance</option></select><div id=stars></div></div>
+<input type=text id=ftitle maxlength=80 placeholder="Title">
+<textarea id=fdesc maxlength=2000 placeholder="Description"></textarea>
+<div id=bug><textarea id=fsteps maxlength=1000 placeholder="Steps to reproduce"></textarea><textarea id=fexp maxlength=500 placeholder="What you expected"></textarea><textarea id=fact maxlength=500 placeholder="What happened"></textarea></div>
+<label class=note><input type=checkbox id=fdev> Include device and Android details</label>
+<button id=fsave>Save draft</button><button id=fsend class=on>Open in GitHub</button><div class=note id=fmsg></div></div></div>
+<div class=note>"Open in GitHub" fills in a public issue at github.com/heleoeoro/MiraUI. Nothing is sent until you press Submit there, which needs a GitHub account. Don't include private information. Attach screenshots on that page.</div>
+<h3>Saved on this phone</h3><div class=card><div id=hist></div></div>
+</div>
 <script>
 const $=id=>document.getElementById(id),D={speed:1,bounce:.44,corner:15,c:null};
 let S={},m='open',hist=[];
@@ -106,4 +126,41 @@ $('cmp').onchange=play;
 $('mo').onclick=()=>{m='open';show();play()};$('mc').onclick=()=>{m='close';show();play()};
 addEventListener('pagehide',persist);document.addEventListener('visibilitychange',()=>{persist();if(document.hidden){cancelAnimationFrame(raf);raf=0}});
 list();show();play();
+</script>
+<script>
+{const VER='NextOS 3.1 preview 3';
+$('tabs').onclick=e=>{const k=e.target.dataset.t;if(!k)return;for(const b of $('tabs').children)b.className=b.dataset.t==k?'on':'';for(const n of['studio','prof','fb'])$('t-'+n).hidden=n!=k;if(k!='studio'){cancelAnimationFrame(raf);raf=0}if(k=='prof')profiles();if(k=='fb')history_()};
+S.profiles=S.profiles||[];S.fb=S.fb||[];
+const now=()=>({open:clean(S.open),close:clean(S.close),tall:native(()=>app.getTall(),1),cc:native(()=>app.getCcStyle(),5),amt:native(()=>app.getCcAmt(),.5)});
+const P=(speed,bounce,corner,c)=>({speed,bounce,corner,c:c||null});
+const built=[['Default',P(1,.44,15),P(1,.44,15),5,.5],['Performance',P(2,0,10,[.2,0,0,1]),P(2.2,0,10,[.2,0,0,1]),0,0],['Smooth Motion',P(.9,.1,24,[.32,.72,0,1]),P(1,.05,24,[.32,.72,0,1]),5,.4],['Minimal',P(1.6,0,8,[.4,0,.6,1]),P(1.6,0,8,[.4,0,.6,1]),0,0],['Reduced motion',P(2.5,0,15,[0,0,1,1]),P(2.5,0,15,[0,0,1,1]),0,0]].map(([name,open,close,cc,amt])=>({name,v:{open,close,tall:1,cc,amt}}));
+const setRange=(box,i,v)=>{const r=document.querySelectorAll('#'+box+' input[type=range]')[i];r.value=v;r.oninput();};
+function use(v){push();S.open=clean(v.open);S.close=clean(v.close);setRange('motion',3,Math.round(clamp(v.tall,0,1,1)*100));const cc=clamp(Math.round(v.cc),0,5,5);$('ccs').value=cc;native(()=>app.ccStyle(cc));setRange('ccbox',0,Math.round(clamp(v.amt,0,1,.5)*100));changed()}
+const pname=n=>{let x=n,i=2;while([...built,...S.profiles].some(q=>q.name==x))x=n+' '+i++;return x};
+let ren=-1;
+function profiles(){const L=$('profs');L.textContent='';[...built,...S.profiles].forEach((q,k)=>{const i=k-built.length,r=el('div','',L);r.className='item';el('div',q.name+(S.active==q.name?' · in use':''),r);
+btn('Use',()=>{S.active=q.name;use(q.v);profiles()},r);
+btn('Duplicate',()=>{S.profiles.push({name:pname(q.name+' copy'),v:copy(q.v)});changed();profiles()},r);
+btn('Export',()=>{$('pio').value=JSON.stringify(q);$('pio').parentNode.parentNode.open=true;$('pio').select();$('pmsg').textContent='Copy the selected text to keep it.'},r);
+if(i<0)return;
+btn(ren==i?'Save name':'Rename',()=>{if(ren==i){const n=$('prname').value.trim();if(n&&n!=q.name){const x=pname(n);if(S.active==q.name)S.active=x;q.name=x}ren=-1;$('prname').value='';changed()}else{ren=i;$('prname').value=q.name}profiles()},r);
+const d=btn('Delete',()=>{if(d.textContent=='Delete'){d.textContent='Tap again';return}S.profiles.splice(i,1);ren=-1;changed();profiles()},r)})}
+$('prsave').onclick=()=>{const name=pname($('prname').value.trim()||'Custom');S.profiles.push({name,v:now()});S.active=name;$('prname').value='';ren=-1;changed();profiles()};
+$('pimp').onclick=()=>{try{const q=JSON.parse($('pio').value),v=q.v;if(typeof q.name!='string'||!v.open||!v.close)throw 0;S.profiles.push({name:pname(q.name.slice(0,24)),v:{open:clean(v.open),close:clean(v.close),tall:clamp(v.tall,0,1,1),cc:clamp(Math.round(v.cc),0,5,5),amt:clamp(v.amt,0,1,.5)}});changed();profiles();$('pmsg').textContent='Imported.'}catch(e){$('pmsg').textContent='That is not a valid profile.'}};
+// undo restores animation settings only, never feedback or profiles
+$('undo').onclick=()=>{if(!hist.length)return;const keep={fb:S.fb,profiles:S.profiles};S=Object.assign(hist.pop(),keep);edit=-1;changed();list()};
+let stars=0,cur=null;const F=['ftitle','fdesc','fsteps','fexp','fact'];
+for(let i=1;i<=5;i++)btn('☆',()=>rate(i),$('stars'));
+function rate(n){stars=n;[...$('stars').children].forEach((b,i)=>b.textContent=i<n?'★':'☆')}
+const kind=()=>{$('rate').hidden=$('ftype').value!='Rating';$('bug').hidden=$('ftype').value!='Bug report'};$('ftype').onchange=kind;kind();
+const read=()=>({type:$('ftype').value,area:$('farea').value,stars,dev:$('fdev').checked,...Object.fromEntries(F.map(f=>[f,$(f).value.trim()]))});
+const blank=d=>!d.ftitle&&!d.fdesc&&!(d.type=='Rating'&&d.stars);
+function fill_(d){$('ftype').value=d.type;$('farea').value=d.area;$('fdev').checked=d.dev;for(const f of F)$(f).value=d[f]||'';rate(d.stars||0);kind()}
+function save(status){const d=read();if(blank(d)){$('fmsg').textContent='Add a title, description or star rating first.';return null}d.status=status;d.date=new Date().toISOString().slice(0,10);if(cur===null){S.fb.unshift(d);cur=d}else{Object.assign(cur,d)}changed();history_();return d}
+const url=d=>{const rating=d.type=='Rating';let b=(rating?'Rating for '+d.area+': '+(d.stars||'none')+'/5\n\n':'')+d.fdesc;if(d.type=='Bug report')b+='\n\n**Steps**\n'+d.fsteps+'\n\n**Expected**\n'+d.fexp+'\n\n**Actual**\n'+d.fact;b+='\n\n---\n'+VER+(d.dev?'\n'+navigator.userAgent:'');return'https://github.com/heleoeoro/MiraUI/issues/new?title='+encodeURIComponent('['+d.type+'] '+(d.ftitle||d.area))+'&body='+encodeURIComponent(b)};
+$('fsave').onclick=()=>{if(save('Draft'))$('fmsg').textContent='Draft saved on this phone only.'};
+$('fsend').onclick=()=>{const d=save('Opened in GitHub, not confirmed sent');if(!d)return;persist();$('fmsg').textContent='Press Submit on the GitHub page to send it.';location.href=url(d)};
+function history_(){const L=$('hist');L.textContent='';if(!S.fb.length)el('div','Nothing saved yet.',L).className='note';S.fb.forEach((d,i)=>{const r=el('div','',L);r.className='item';el('div',(d.ftitle||d.area)+' · '+d.date,r);el('div',d.type+' · '+d.status,r).className='note';
+btn('Edit',()=>{cur=d;fill_(d);scrollTo(0,0)},r);const x=btn('Delete',()=>{if(x.textContent=='Delete'){x.textContent='Tap again';return}S.fb.splice(i,1);if(cur==d)cur=null;changed();history_()},r)})}
+btn('New',()=>{cur=null;fill_({type:'Bug report',area:'Control Center',dev:false});$('fmsg').textContent=''},$('fmsg').parentNode)}
 </script>
