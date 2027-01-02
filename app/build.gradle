@@ -20,19 +20,8 @@ def unsigned = layout.buildDirectory.file('tmp/unsigned.apk')
 def aligned = layout.buildDirectory.file('tmp/aligned.apk')
 def output = layout.buildDirectory.file('outputs/apk/debug/NextOS-debug.apk')
 
-// Filler requested to bring the APK to about 40 MB. It does nothing; delete this task to drop it.
-tasks.register('padding') {
-    def f = file('decoded/assets/padding.bin')
-    outputs.file(f)
-    doLast {
-        def bytes = new byte[13200000]
-        new Random(1).nextBytes(bytes)
-        f.bytes = bytes
-    }
-}
 
 tasks.register('apktoolBuild', Exec) {
-    dependsOn 'padding'
     inputs.dir('decoded')
     inputs.file(rootProject.file('tools/apktool.jar'))
     outputs.file(unsigned)
