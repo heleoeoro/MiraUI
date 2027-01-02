@@ -156,6 +156,8 @@
 .method public final dispatchTouchEvent(Landroid/view/MotionEvent;)Z
     .locals 28
 
+    invoke-static/range {p0 .. p1}, Ldev/halo/anim/Glow;->touch(Landroid/app/Activity;Landroid/view/MotionEvent;)V
+
     move-object/from16 v0, p0
 
     iget-object v0, v0, Ldev/halo/launcher/MainActivity;->z:Ljy0;
