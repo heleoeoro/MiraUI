@@ -27,6 +27,8 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0008;transition:transform .35s cubic-bezier(.3,2,.5,1)}
 input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
 select{display:none}
+#pname{font:inherit;background:#2c2c2e;color:#fff;border:0;border-radius:99px;padding:11px 16px;width:100%;margin-bottom:4px;user-select:text;outline:0}
+.pr1{padding:10px 0;border-top:1px solid #2c2c2e}.pr1 button{font-size:13px;padding:8px 12px}
 #chips{margin:6px -4px 0}
 .note{margin:14px 16px;color:#8e8e93;font-size:13px}
 </style>
@@ -38,6 +40,8 @@ select{display:none}
 <h3>Control Center pull-down</h3><div class=card><div class=row>Style<div id=chips></div><select id=ccs><option value=5>Elastic</option><option value=0>Original</option><option value=1>Slide from top</option><option value=2>Rise from bottom</option><option value=3>Zoom in</option><option value=4>Zoom out</option></select></div><div class=row>Strength <b id=vcc></b><input type=range id=cca min=0 max=100 step=5 value=50></div></div>
 <h3>Feel</h3><div class=card id=fl></div>
 <h3>Curves</h3><div class=card id=pr></div>
+<h3>Pro presets</h3><div class=card><div class=row id=pro></div></div>
+<h3>Custom presets</h3><div class=card><div class=row><input id=pname maxlength=24 placeholder="Preset name"><button id=psave>Save current</button></div><div id=plist></div></div>
 <h3>My settings</h3><div class=card><div class=row><button onclick=copy()>Copy to other mode</button><button onclick=mine()>★ Save mine</button><button onclick=load()>My preset</button><button onclick=undo()>↶ Undo</button><button onclick=reset()>Reset</button></div></div>
 <p class=note>Changes save automatically and apply to the next app you open or close.</p>
 <script>
@@ -90,4 +94,21 @@ addEventListener('input',sync);addEventListener('click',sync);sync();
 addEventListener('pointerdown',e=>{let b=e.target.closest('button');if(b){b.classList.add('dn');let up=()=>{b.classList.remove('dn');removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)}});
 addEventListener('scroll',()=>document.querySelector('header').classList.toggle('s',scrollY>20));
 {const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{setTimeout(()=>e.target.classList.add('in'),i*70);io.unobserve(e.target)}));document.querySelectorAll('.card:not(#card)').forEach(c=>io.observe(c))}
+</script>
+<script>
+{const F=[['Elastic Pro',1,.75,null],['Smooth Spring',1,.1,null],['Soft Bounce',.9,.4,null],['Fluid Motion',1,.15,[.32,.72,0,1]],['Natural Deceleration',1,.15,[0,0,.2,1]],['Overshoot',1,.15,[.34,1.56,.64,1]],['Undershoot',1,.15,[.36,-.4,.66,1]],['Dynamic Slide',1.5,.15,[.16,1,.3,1]],['Scale and Fade',1.2,0,[.4,0,.2,1]],['Material Motion',1,0,[.2,0,0,1]],['Smooth Zoom',.8,0,[.45,0,.15,1]]];
+const btn=(text,fn,to)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;to.appendChild(b);return b};
+const apply=v=>{push();Object.assign(S[m],{speed:v.speed,bounce:v.bounce,c:v.c&&[...v.c]});if(v.corner!=null)S[m].corner=v.corner;show();play()};
+for(const[n,speed,bounce,c]of F)btn(n,()=>apply({speed,bounce,c}),$('pro'));
+const copyOf=v=>JSON.parse(JSON.stringify(v));let edit=-1;
+const store=()=>{persist();list()};
+const unique=n=>{let x=n,i=2;while(S.presets.some(q=>q.name==x))x=n+' '+i++;return x};
+function list(){if(!Array.isArray(S.presets))S.presets=[];const L=$('plist');L.textContent='';
+S.presets.forEach((q,i)=>{const r=document.createElement('div');r.className='pr1';const h=document.createElement('div');h.textContent=q.name;r.appendChild(h);
+btn('Apply',()=>apply(q.v),r);
+btn(edit==i?'Save name':'Rename',()=>{if(edit==i){const n=$('pname').value.trim();if(n&&n!=q.name){push();q.name=unique(n)}edit=-1;$('pname').value='';store()}else{edit=i;$('pname').value=q.name;list();$('pname').focus()}},r);
+btn('Duplicate',()=>{push();edit=-1;S.presets.splice(i+1,0,{name:unique(q.name+' copy'),v:copyOf(q.v)});store()},r);
+let armed=0;const d=btn('Delete',()=>{if(!armed){armed=1;d.textContent='Tap again';return}push();edit=-1;S.presets.splice(i,1);store()},r);L.appendChild(r)})}
+$('psave').onclick=()=>{push();edit=-1;S.presets=S.presets||[];S.presets.push({name:unique($('pname').value.trim()||'My preset'),v:copyOf(S[m])});$('pname').value='';store()};
+const u=window.undo;window.undo=()=>{u();edit=-1;list()};list()}
 </script>
