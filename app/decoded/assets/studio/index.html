@@ -15,6 +15,9 @@ canvas{width:100%;touch-action:none}input{width:100%;height:32px;accent-color:#3
 <p>Bounce (spring mode) <b id=vb></b><input id=bounce type=range min=0 max=1 step=0.01></p>
 <p>Corner roundness <b id=vc></b><input id=corner type=range min=0 max=40 step=1></p>
 <p>Card height (lower is shorter) <b id=vt></b><input id=tall type=range min=0 max=100 step=5 value=100></p>
+<hr><h3>Control Center pull-down</h3>
+<p>Style <select id=ccs><option value=5>Elastic</option><option value=0>Original</option><option value=1>Slide from top</option><option value=2>Rise from bottom</option><option value=3>Zoom in</option><option value=4>Zoom out</option></select></p>
+<p>Strength <b id=vcc></b><input id=cca type=range min=0 max=100 step=5 value=50></p><hr>
 <div id=fl>Feel<br></div>
 <div id=pr></div>
 <button onclick=copy()>Copy to other mode</button>
@@ -57,4 +60,6 @@ G.onpointerdown=e=>{push();S[m].c=[...C()];let[x,y]=at(e),c=C();drag=Math.hypot(
 $('mo').onclick=()=>{m='open';show();play()};$('mc').onclick=()=>{m='close';show();play()};show();play()
 {const t=document.getElementById('tall'),l=document.getElementById('vt');try{t.value=Math.round(app.getTall()*100)}catch(e){}
 const u=()=>l.textContent=t.value+'%';u();t.oninput=()=>{u();try{app.tall(t.value/100)}catch(e){}}}
+{const s=document.getElementById('ccs'),a=document.getElementById('cca'),l=document.getElementById('vcc');try{s.value=app.getCcStyle();a.value=Math.round(app.getCcAmt()*100)}catch(e){}
+const u=()=>l.textContent=a.value+'%';u();s.onchange=()=>{try{app.ccStyle(+s.value)}catch(e){}};a.oninput=()=>{u();try{app.ccAmt(a.value/100)}catch(e){}}}
 </script>

@@ -22829,6 +22829,14 @@
     .line 1296
     move-result-object v20
 
+    move-object/from16 v0, v20
+
+    move-object/from16 v9, p0
+
+    invoke-static {v0, v9}, Ldev/halo/anim/CcAnim;->wrap(Lfp1;Ljy0;)Lfp1;
+
+    move-result-object v20
+
     .line 1297
     new-instance v0, Lb50;
 

@@ -16,12 +16,21 @@
 
 # direct methods
 .method public constructor <init>(FFLjava/lang/Object;)V
-    .locals 0
+    .locals 1
 
     .line 15
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 16
+    const/high16 v0, 0x3f000000    # 0.5f
+    cmpg-float v0, p1, v0
+    if-lez v0, :keep
+    const v0, 0x3f7851ec    # 0.97f
+    cmpl-float v0, p1, v0
+    if-gez v0, :keep
+    const/high16 v0, 0x3f400000    # 0.75f
+    mul-float/2addr p1, v0
+    :keep
     iput p1, p0, Llo2;->a:F
 
     .line 17
