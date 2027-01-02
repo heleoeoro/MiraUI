@@ -21,13 +21,34 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0008}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0}.grid button{margin:0;border-radius:16px;text-align:left}.grid small,.note{display:block;font-size:11px;color:#8e8e93}.grid .on small{color:#fff}
 .item{padding:8px 0}.item button{font-size:13px;padding:7px 11px}.note{margin:10px 6px;font-size:13px}
+
+h2{background:linear-gradient(100deg,#fff 40%,#7fb0ff);-webkit-background-clip:text;color:transparent}
+.card,details{background:linear-gradient(170deg,#222226,#18181a);box-shadow:inset 0 1px 0 #ffffff12,0 10px 30px #0008}
+#t-studio>.card,#t-prof>.card,details{animation:rise .55s cubic-bezier(.25,1.4,.45,1) backwards}@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}}
+.ph{width:190px;height:390px;border:5px solid #2c2c2e;border-radius:34px;box-shadow:0 18px 40px #000a,0 0 0 1px #4a4a4e,0 0 50px #2f7bf630;touch-action:none;background:radial-gradient(circle at 20% 15%,#5b6ee8 0,transparent 45%),radial-gradient(circle at 90% 75%,#d06aa8 0,transparent 50%),linear-gradient(165deg,#0a1030,#1c2f70)}
+.phones:has(#pb:not([hidden])) .ph{width:150px;height:308px}
+.home{position:absolute;inset:0}.home time{position:absolute;top:9%;width:100%;text-align:center;font-size:30px;font-weight:600;text-shadow:0 2px 12px #0006}
+.home u{position:absolute;width:18%;height:9%;border-radius:30%;box-shadow:0 4px 10px #0006,inset 0 1px 1px #fff7}.home u:after{content:'';position:absolute;inset:30%;border:2px solid #fffd;border-radius:var(--r,50%)}
+.home s{position:absolute;left:6%;right:6%;top:86%;height:12%;border-radius:22px;background:#ffffff22}
+.ph i{overflow:hidden;z-index:3;background:linear-gradient(#f7f7fa,#e6e8f0);box-shadow:0 12px 34px #000a}
+.app{position:absolute;inset:0;padding:16% 9%}.app b{display:block;height:5%;width:55%;border-radius:9px;background:#1c1c1e;margin-bottom:9%}.app em{display:block;height:13%;border-radius:14px;margin-bottom:6%;background:#fff;box-shadow:0 2px 8px #0002}.app em:nth-of-type(1){height:24%;background:linear-gradient(120deg,#2f7bf6,#8b6cf6)}
+.glyph{position:absolute;inset:0;background:linear-gradient(150deg,#5aa2ff,#2a5fe0)}.glyph:after{content:'';position:absolute;inset:30%;border:2px solid #fff;border-radius:50%}
+.strip{display:flex;gap:5px;margin:12px 0 2px}.strip div{flex:1;height:58px;position:relative;overflow:hidden;border-radius:9px;background:linear-gradient(165deg,#1a2558,#45539c);opacity:.55;transition:opacity .2s,transform .3s}.strip div.on{opacity:1;transform:translateY(-4px)}.strip i{position:absolute;background:#f2f2f7}
+#scrub{margin-bottom:6px}
+#g{display:block;width:100%;touch-action:none;border-radius:16px;background:radial-gradient(circle at 50% 60%,#2f7bf61f,transparent 70%),#121214}
+#cc{background:linear-gradient(160deg,#23305f,#6a4a7a)}.panel{position:absolute;inset:8% 7%;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:9px}
+.panel span{border-radius:20px;background:#ffffff2b;box-shadow:inset 0 1px 0 #ffffff40;backdrop-filter:blur(8px);position:relative}.panel span:after{content:'';position:absolute;left:14px;top:calc(50% - 11px);width:22px;height:22px;border-radius:50%;background:#fff}.panel span:nth-child(-n+2):after{background:#2f7bf6}
+.grid button{position:relative;overflow:hidden;padding-bottom:40px}.grid canvas{position:absolute;left:12px;right:12px;bottom:8px;width:calc(100% - 24px);height:28px}
+#t-prof{animation:rise .4s}
 </style>
 <h2>Animation Studio</h2>
-<div class=seg id=tabs style="position:static;margin-bottom:10px"><button data-t=studio class=on>Animate</button><button data-t=prof>Profiles</button><button data-t=fb>Feedback</button></div>
+<div class=seg id=tabs style="position:static;margin-bottom:10px"><button data-t=studio class=on>Animate</button><button data-t=prof>Profiles</button></div>
 <div id=t-studio><div class=seg><button id=mo>Open app</button><button id=mc>Close app</button></div>
-<div class=card><div class=phones><div class=ph><small id=la></small><i id=a></i></div><div class=ph id=pb hidden><small id=lb></small><i id=b></i></div></div>
-<div class=center><button id=replay class=on>▶ Replay</button><button id=pause>Pause</button><button id=stop>Reset view</button></div>
-<select id=cmp></select><div class=note>The preview is an approximation. Check the final feel by opening an app.</div></div>
+<div class=card><div class=phones><div class=ph><small id=la></small><div class=home><time>9:41</time><u style="left:7%;top:29%;background:linear-gradient(150deg,#ff9f5a,#e8457a);--r:5px"></u><u style="left:30%;top:29%;background:linear-gradient(150deg,#52d98b,#169b8f);--r:50%"></u><u style="left:53%;top:29%;background:linear-gradient(150deg,#b07cff,#5b4bd6);--r:5px"></u><u style="left:76%;top:29%;background:linear-gradient(150deg,#ffd54f,#ff8f2e);--r:50%"></u><u style="left:7%;top:42%;background:linear-gradient(150deg,#4fd2ff,#2a7de0);--r:50%"></u><u style="left:30%;top:42%;background:linear-gradient(150deg,#ff7a7a,#c7365f);--r:5px"></u><u style="left:53%;top:42%;background:linear-gradient(150deg,#9be15d,#33a06f);--r:50%"></u><u style="left:76%;top:42%;background:linear-gradient(150deg,#8a93a8,#474f66);--r:5px"></u><u style="left:7%;top:55%;background:linear-gradient(150deg,#f67fd0,#8f4fe0);--r:5px"></u><u style="left:30%;top:55%;background:linear-gradient(150deg,#63e0d0,#2b8fc4);--r:50%"></u><u style="left:53%;top:55%;background:linear-gradient(150deg,#ffb08a,#d85a4a);--r:5px"></u><u style="left:76%;top:55%;background:linear-gradient(150deg,#7f9cff,#3f4fd0);--r:50%"></u><s></s><u style="left:13%;top:75%;width:22%;height:11%"><span class=glyph style="border-radius:30%"></span></u></div><i id=a><div class=app><b></b><em></em><em></em><em></em></div><span class=glyph></span></i></div><div class=ph id=pb hidden><small id=lb></small><div class=home><time>9:41</time><u style="left:7%;top:29%;background:linear-gradient(150deg,#ff9f5a,#e8457a);--r:5px"></u><u style="left:30%;top:29%;background:linear-gradient(150deg,#52d98b,#169b8f);--r:50%"></u><u style="left:53%;top:29%;background:linear-gradient(150deg,#b07cff,#5b4bd6);--r:5px"></u><u style="left:76%;top:29%;background:linear-gradient(150deg,#ffd54f,#ff8f2e);--r:50%"></u><u style="left:7%;top:42%;background:linear-gradient(150deg,#4fd2ff,#2a7de0);--r:50%"></u><u style="left:30%;top:42%;background:linear-gradient(150deg,#ff7a7a,#c7365f);--r:5px"></u><u style="left:53%;top:42%;background:linear-gradient(150deg,#9be15d,#33a06f);--r:50%"></u><u style="left:76%;top:42%;background:linear-gradient(150deg,#8a93a8,#474f66);--r:5px"></u><u style="left:7%;top:55%;background:linear-gradient(150deg,#f67fd0,#8f4fe0);--r:5px"></u><u style="left:30%;top:55%;background:linear-gradient(150deg,#63e0d0,#2b8fc4);--r:50%"></u><u style="left:53%;top:55%;background:linear-gradient(150deg,#ffb08a,#d85a4a);--r:5px"></u><u style="left:76%;top:55%;background:linear-gradient(150deg,#7f9cff,#3f4fd0);--r:50%"></u><s></s><u style="left:13%;top:75%;width:22%;height:11%"><span class=glyph style="border-radius:30%"></span></u></div><i id=b><div class=app><b></b><em></em><em></em><em></em></div><span class=glyph></span></i></div></div>
+<div class=strip id=strip></div><input type=range id=scrub min=0 max=1200 value=0 aria-label=Timeline><div class=center><button id=replay class=on>▶ Replay</button><button id=pause>Pause</button><button id=stop>Reset view</button></div>
+<select id=cmp></select><div class=note>Drag up or down on the phone to steer it with your finger. The preview approximates the launcher.</div></div>
+<h3>Motion graph</h3><div class=card><div class=row><canvas id=g width=640 height=440></canvas><div class=note id=gnote></div></div></div>
+<h3>Control Center</h3><div class=card><div class=phones><div class=ph id=cc><div class=panel id=panel><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div><div class=note>Uses your pull-down style and strength below. Drag on it to pull it yourself.</div></div>
 <h3>Motion</h3><div class=card id=motion><div class=row>Timing<select id=timing></select></div></div>
 <h3>Presets</h3><div class=card><div class=row>Apply to<select id=target><option value=cur>The selected mode</option><option value=both>Open and Close</option></select></div><div class=grid id=lib></div></div>
 <details><summary>My presets</summary><div><input type=text id=pname maxlength=24 placeholder="Preset name"><button id=psave>Save current</button><div id=plist></div></div></details>
@@ -42,18 +63,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 <div class=card><div class=row><input type=text id=prname maxlength=24 placeholder="Profile name"><button id=prsave>Save current as profile</button></div></div>
 <details><summary>Export or import a profile</summary><div><textarea id=pio></textarea><button id=pimp>Import</button><span class=note id=pmsg></span></div></details>
 <div class=note>A profile holds Open and Close animation, card height and Control Center pull-down. Other launcher settings stay as they are.</div>
-</div>
-<div id=t-fb hidden>
-<h3>New feedback</h3><div class=card>
-<div class=row><select id=ftype><option>Bug report</option><option>Feature request</option><option>General feedback</option><option>Rating</option></select>
-<div id=rate hidden><select id=farea><option>Control Center</option><option>App drawer</option><option>Animation Studio</option><option>Wallpaper effects</option><option>Gesture responsiveness</option><option>Overall performance</option></select><div id=stars></div></div>
-<input type=text id=ftitle maxlength=80 placeholder="Title">
-<textarea id=fdesc maxlength=2000 placeholder="Description"></textarea>
-<div id=bug><textarea id=fsteps maxlength=1000 placeholder="Steps to reproduce"></textarea><textarea id=fexp maxlength=500 placeholder="What you expected"></textarea><textarea id=fact maxlength=500 placeholder="What happened"></textarea></div>
-<label class=note><input type=checkbox id=fdev> Include device and Android details</label>
-<button id=fsave>Save draft</button><button id=fsend class=on>Open in GitHub</button><div class=note id=fmsg></div></div></div>
-<div class=note>"Open in GitHub" fills in a public issue at github.com/heleoeoro/MiraUI. Nothing is sent until you press Submit there, which needs a GitHub account. Don't include private information. Attach screenshots on that page.</div>
-<h3>Saved on this phone</h3><div class=card><div id=hist></div></div>
 </div>
 <script>
 const $=id=>document.getElementById(id),D={speed:1,bounce:.44,corner:15,c:null};
@@ -128,9 +137,9 @@ addEventListener('pagehide',persist);document.addEventListener('visibilitychange
 list();show();play();
 </script>
 <script>
-{const VER='NextOS 3.1 preview 3';
-$('tabs').onclick=e=>{const k=e.target.dataset.t;if(!k)return;for(const b of $('tabs').children)b.className=b.dataset.t==k?'on':'';for(const n of['studio','prof','fb'])$('t-'+n).hidden=n!=k;if(k!='studio'){cancelAnimationFrame(raf);raf=0}if(k=='prof')profiles();if(k=='fb')history_()};
-S.profiles=S.profiles||[];S.fb=S.fb||[];
+{
+$('tabs').onclick=e=>{const k=e.target.dataset.t;if(!k)return;for(const b of $('tabs').children)b.className=b.dataset.t==k?'on':'';for(const n of['studio','prof'])$('t-'+n).hidden=n!=k;if(k!='studio'){cancelAnimationFrame(raf);raf=0}if(k=='prof')profiles();};
+S.profiles=S.profiles||[];
 const now=()=>({open:clean(S.open),close:clean(S.close),tall:native(()=>app.getTall(),1),cc:native(()=>app.getCcStyle(),5),amt:native(()=>app.getCcAmt(),.5)});
 const P=(speed,bounce,corner,c)=>({speed,bounce,corner,c:c||null});
 const built=[['Default',P(1,.44,15),P(1,.44,15),5,.5],['Performance',P(2,0,10,[.2,0,0,1]),P(2.2,0,10,[.2,0,0,1]),0,0],['Smooth Motion',P(.9,.1,24,[.32,.72,0,1]),P(1,.05,24,[.32,.72,0,1]),5,.4],['Minimal',P(1.6,0,8,[.4,0,.6,1]),P(1.6,0,8,[.4,0,.6,1]),0,0],['Reduced motion',P(2.5,0,15,[0,0,1,1]),P(2.5,0,15,[0,0,1,1]),0,0]].map(([name,open,close,cc,amt])=>({name,v:{open,close,tall:1,cc,amt}}));
@@ -148,19 +157,59 @@ const d=btn('Delete',()=>{if(d.textContent=='Delete'){d.textContent='Tap again';
 $('prsave').onclick=()=>{const name=pname($('prname').value.trim()||'Custom');S.profiles.push({name,v:now()});S.active=name;$('prname').value='';ren=-1;changed();profiles()};
 $('pimp').onclick=()=>{try{const q=JSON.parse($('pio').value),v=q.v;if(typeof q.name!='string'||!v.open||!v.close)throw 0;S.profiles.push({name:pname(q.name.slice(0,24)),v:{open:clean(v.open),close:clean(v.close),tall:clamp(v.tall,0,1,1),cc:clamp(Math.round(v.cc),0,5,5),amt:clamp(v.amt,0,1,.5)}});changed();profiles();$('pmsg').textContent='Imported.'}catch(e){$('pmsg').textContent='That is not a valid profile.'}};
 // undo restores animation settings only, never feedback or profiles
-$('undo').onclick=()=>{if(!hist.length)return;const keep={fb:S.fb,profiles:S.profiles};S=Object.assign(hist.pop(),keep);edit=-1;changed();list()};
-let stars=0,cur=null;const F=['ftitle','fdesc','fsteps','fexp','fact'];
-for(let i=1;i<=5;i++)btn('☆',()=>rate(i),$('stars'));
-function rate(n){stars=n;[...$('stars').children].forEach((b,i)=>b.textContent=i<n?'★':'☆')}
-const kind=()=>{$('rate').hidden=$('ftype').value!='Rating';$('bug').hidden=$('ftype').value!='Bug report'};$('ftype').onchange=kind;kind();
-const read=()=>({type:$('ftype').value,area:$('farea').value,stars,dev:$('fdev').checked,...Object.fromEntries(F.map(f=>[f,$(f).value.trim()]))});
-const blank=d=>!d.ftitle&&!d.fdesc&&!(d.type=='Rating'&&d.stars);
-function fill_(d){$('ftype').value=d.type;$('farea').value=d.area;$('fdev').checked=d.dev;for(const f of F)$(f).value=d[f]||'';rate(d.stars||0);kind()}
-function save(status){const d=read();if(blank(d)){$('fmsg').textContent='Add a title, description or star rating first.';return null}d.status=status;d.date=new Date().toISOString().slice(0,10);if(cur===null){S.fb.unshift(d);cur=d}else{Object.assign(cur,d)}changed();history_();return d}
-const url=d=>{const rating=d.type=='Rating';let b=(rating?'Rating for '+d.area+': '+(d.stars||'none')+'/5\n\n':'')+d.fdesc;if(d.type=='Bug report')b+='\n\n**Steps**\n'+d.fsteps+'\n\n**Expected**\n'+d.fexp+'\n\n**Actual**\n'+d.fact;b+='\n\n---\n'+VER+(d.dev?'\n'+navigator.userAgent:'');return'https://github.com/heleoeoro/MiraUI/issues/new?title='+encodeURIComponent('['+d.type+'] '+(d.ftitle||d.area))+'&body='+encodeURIComponent(b)};
-$('fsave').onclick=()=>{if(save('Draft'))$('fmsg').textContent='Draft saved on this phone only.'};
-$('fsend').onclick=()=>{const d=save('Opened in GitHub, not confirmed sent');if(!d)return;persist();$('fmsg').textContent='Press Submit on the GitHub page to send it.';location.href=url(d)};
-function history_(){const L=$('hist');L.textContent='';if(!S.fb.length)el('div','Nothing saved yet.',L).className='note';S.fb.forEach((d,i)=>{const r=el('div','',L);r.className='item';el('div',(d.ftitle||d.area)+' · '+d.date,r);el('div',d.type+' · '+d.status,r).className='note';
-btn('Edit',()=>{cur=d;fill_(d);scrollTo(0,0)},r);const x=btn('Delete',()=>{if(x.textContent=='Delete'){x.textContent='Tap again';return}S.fb.splice(i,1);if(cur==d)cur=null;changed();history_()},r)})}
-btn('New',()=>{cur=null;fill_({type:'Bug report',area:'Control Center',dev:false});$('fmsg').textContent=''},$('fmsg').parentNode)}
+$('undo').onclick=()=>{if(!hist.length)return;const keep={fb:S.fb||[],profiles:S.profiles};S=Object.assign(hist.pop(),keep);edit=-1;changed();list()};
+}
+</script>
+<script>
+{const G=$('g'),g=G.getContext('2d');
+const X=x=>50+x*540,Y=y=>330-y*220,DUR=1.2;let T=0,drag=-1;
+function graph(){const v=S[m],c=v.c;g.clearRect(0,0,640,440);g.lineWidth=1;g.strokeStyle='#ffffff14';for(let i=0;i<=8;i++){g.beginPath();g.moveTo(X(i/8),20);g.lineTo(X(i/8),420);g.stroke()}for(const y of[0,.25,.5,.75,1]){g.beginPath();g.moveTo(50,Y(y));g.lineTo(590,Y(y));g.stroke()}
+const at=x=>c?bz(c[1],c[3],solve(c,x)):progress(v,x*DUR),px=c?Math.min(1,T*v.speed/.5):Math.min(1,T/DUR);
+const path=n=>{g.beginPath();for(let i=0;i<=n*90;i++){const x=i/90;i?g.lineTo(X(x),Y(at(x))):g.moveTo(X(x),Y(at(x)))}};
+path(1);g.lineTo(X(1),Y(0));g.lineTo(X(0),Y(0));const f=g.createLinearGradient(0,Y(1),0,Y(0));f.addColorStop(0,'#2f7bf655');f.addColorStop(1,'#2f7bf600');g.fillStyle=f;g.fill();
+path(1);g.strokeStyle='#5b9bff';g.lineWidth=6;g.shadowColor='#2f7bf6';g.shadowBlur=18;g.stroke();g.shadowBlur=0;
+if(c){g.strokeStyle='#ffffff88';g.lineWidth=2;g.fillStyle='#fff';[[0,0,c[0],c[1]],[1,1,c[2],c[3]]].forEach(h=>{g.beginPath();g.moveTo(X(h[0]),Y(h[1]));g.lineTo(X(h[2]),Y(h[3]));g.stroke();g.beginPath();g.arc(X(h[2]),Y(h[3]),17,0,7);g.fill()})}
+g.fillStyle='#fff';g.beginPath();g.arc(X(px),Y(at(px)),11,0,7);g.fill();g.fillStyle='#ff6fae';g.beginPath();g.arc(620,Y(at(px)),13,0,7);g.fill();
+$('gnote').textContent=c?'Drag the two white handles to shape the motion.':'This is your spring. Touch the graph to turn it into a curve you can shape.'}
+const solve=(c,x)=>{let l=0,h=1,s=x;for(let i=0;i<20;i++){s=(l+h)/2;bz(c[0],c[2],s)<x?l=s:h=s}return s};
+const pos=e=>{const r=G.getBoundingClientRect();return[((e.clientX-r.left)/r.width*640-50)/540,(330-(e.clientY-r.top)/r.height*440)/220]};
+const move=e=>{const[x,y]=pos(e);S[m].c[drag*2]=clamp(x,0,1,0);S[m].c[drag*2+1]=clamp(y,-.4,1.8,0);changed();graph()};
+G.onpointerdown=e=>{push();const c=S[m].c=(S[m].c||[.25,.1,.25,1]).slice(),[x,y]=pos(e);drag=Math.hypot(x-c[0],y-c[1])<Math.hypot(x-c[2],y-c[3])?0:1;G.setPointerCapture(e.pointerId);move(e)};
+G.onpointermove=e=>drag>=0&&move(e);G.onpointerup=G.onpointercancel=()=>{if(drag>=0){drag=-1;persist();play()}};
+// window position for open amount p (0 = icon, 1 = full screen)
+const place=(e,p,v)=>{const q=Math.max(0,p),w=22+78*q,pw=e.parentNode.clientWidth;Object.assign(e.style,{left:13*(1-p)+'%',top:75*(1-p)+'%',width:w+'%',height:Math.max(0,11+89*p)+'%',borderRadius:w/100*pw*v.corner/100+(1-Math.min(1,q))*pw*.03+'px'});
+const k=Math.min(1,Math.max(0,q*1.8));if(e.firstChild){e.firstChild.style.opacity=k;e.lastChild.style.opacity=1-k}
+const h=e.parentNode.querySelector('.home');if(h){h.style.transform='scale('+(1-.07*q)+')';h.style.filter='brightness('+(1-.35*Math.min(1,q))+')'}};
+window.frame=(e,v,t)=>{const r=progress(v,t);place(e,m=='open'?r:1-r,v)};
+const cells=[...Array(7)].map((_,i)=>{const d=el('div','',$('strip'));el('i','',d);d.onclick=()=>scrub(i*.1*(i>4?1.4:1));return d}),times=cells.map((_,i)=>i*.1*(i>4?1.4:1));
+const strip=()=>cells.forEach((d,i)=>{const r=progress(S[m],times[i]);place(d.firstChild,m=='open'?r:1-r,S[m]);d.className=times[i]<=T+.001?'on':''});
+const base=window.draw;window.draw=t=>{T=t;base(t);$('scrub').value=t*1000;fill($('scrub'));graph();strip()};
+function scrub(t){cancelAnimationFrame(raf);raf=0;at=t;held=true;$('pause').textContent='Resume';draw(t)}
+$('scrub').oninput=()=>scrub(+$('scrub').value/1000);
+const shown=window.show;window.show=()=>{shown();graph();strip()};
+// finger steering: follow, then settle with the release speed
+const follow=(box,span,get,set,done)=>{let y0,p0,v=0,last,lt,id=0;box.onpointerdown=e=>{cancelAnimationFrame(id);box.setPointerCapture(e.pointerId);y0=e.clientY;p0=get(true);v=0;last=p0;lt=e.timeStamp};
+box.onpointermove=e=>{if(y0==null)return;const p=clamp(p0+(e.clientY-y0)/box.clientHeight*span,0,1,0);v=(p-last)/Math.max(8,e.timeStamp-lt)*1000;last=p;lt=e.timeStamp;set(p)};
+box.onpointerup=box.onpointercancel=()=>{if(y0==null)return;y0=null;let p=last,goal=p+v*.18>.5?1:0,prev=performance.now();const w=22*S[m].speed,z=Math.max(.35,1-.65*S[m].bounce);
+const step=n=>{const dt=Math.min(.032,(n-prev)/1000);prev=n;for(let i=0;i<4;i++){v+=(w*w*(goal-p)-2*z*w*v)*dt/4;p+=v*dt/4}set(p);if(Math.abs(goal-p)>.002||Math.abs(v)>.02)id=requestAnimationFrame(step);else{set(goal);done&&done(goal)}};id=requestAnimationFrame(step)}};
+let open=1;follow($('a').parentNode,1.4,()=>{cancelAnimationFrame(raf);raf=0;const s=parseFloat($('a').style.height);return open=clamp((s-11)/89,0,1,1)},p=>{open=p;place($('a'),p,S[m])});
+// Control Center: same transforms as the launcher's pull-down hook
+const panel=$('panel');let pull=0,ct=0,cr=0,touch=false,seen=false;
+function cc(o){pull=o;const st=+$('ccs').value,q=(1-clamp(o,0,1,0))*native(()=>app.getCcAmt(),.5),H=$('cc').clientHeight;let y=0,sx=1,sy=1;
+if(st==1)y=-.3*q*H;if(st==2)y=.3*q*H;if(st==3)sx=sy=1-.5*q;if(st==4)sx=sy=1+.5*q;if(st==5){y=-.18*q*H;sx=1-.15*q;sy=1+.35*q}
+panel.style.transform=`translateY(${y}px) scale(${sx},${sy})`;panel.style.opacity=clamp(o*1.4,0,1,0)}
+function loop(n){if(!seen||touch||$('t-studio').hidden||document.hidden){cr=0;return}const s=((n-ct)/1000)%3.2,v={speed:.8,bounce:.5,c:null};const r=progress(v,s<1.9?s:s-1.9);cc(s<1.9?r:1-r);cr=requestAnimationFrame(loop)}
+const go=()=>{if(!cr&&seen){touch=false;ct=performance.now();cr=requestAnimationFrame(loop)}};
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()}).observe($('cc'));
+follow($('cc'),-1.6,()=>{touch=true;cancelAnimationFrame(cr);cr=0;return pull},cc,()=>setTimeout(go,900));
+$('cc').addEventListener('pointerdown',()=>{touch=true});
+// every preset card plays its own motion while it is on screen
+const minis=LIB.map((q,i)=>{const c=document.createElement('canvas');c.width=260;c.height=56;cards[i].appendChild(c);return{c,v:q.v,on:false}});
+const io=new IntersectionObserver(es=>{for(const e of es)minis.find(x=>x.c==e.target).on=e.isIntersecting;if(!mr)mr=requestAnimationFrame(mini)});let mr=0,ml=0;
+function mini(n){const a=minis.filter(x=>x.on);if(!a.length||document.hidden){mr=0;return}mr=requestAnimationFrame(mini);if(n-ml<30)return;ml=n;const t=(n/1000)%1.8;
+for(const x of a){const k=x.c.getContext('2d');k.clearRect(0,0,260,56);k.fillStyle='#ffffff18';k.fillRect(8,26,220,4);for(let j=5;j>=0;j--){const r=progress(x.v,Math.max(0,t-j*.035));k.globalAlpha=j?.5-j*.08:1;k.fillStyle=j?'#5b9bff':'#fff';k.beginPath();k.roundRect(6+r*190,28-17+j,34-j*2,34-j*2,11);k.fill()}k.globalAlpha=1}}
+minis.forEach(x=>io.observe(x.c));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){go();if(!mr)mr=requestAnimationFrame(mini)}});
+$('tabs').addEventListener('click',()=>setTimeout(()=>{go();if(!$('t-studio').hidden)play()},50));
+cc(1);show();play()}
 </script>
