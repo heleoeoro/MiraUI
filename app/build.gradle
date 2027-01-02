@@ -1,0 +1,78 @@
+// RECONSTRUCTED. Rebuilds the APK from app/decoded with apktool, then aligns and signs it.
+// No Android Gradle Plugin and no downloads: the libraries are already inside the smali.
+// SDK levels and version (recovered) are in decoded/apktool.yml.
+plugins { id 'base' }
+
+def windows = System.getProperty('os.name').toLowerCase().contains('windows')
+
+// Finds zipalign/apksigner in ANDROID_HOME build-tools, otherwise on PATH.
+def sdkTool = { String name, String ext ->
+    def home = System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+    def dirs = home ? new File(home, 'build-tools').listFiles() : null
+    if (dirs) {
+        def f = new File(dirs.sort { it.name }.last(), windows ? name + ext : name)
+        if (f.exists()) return f.absolutePath
+    }
+    return windows ? name + ext : name
+}
+
+def unsigned = layout.buildDirectory.file('tmp/unsigned.apk')
+def aligned = layout.buildDirectory.file('tmp/aligned.apk')
+def output = layout.buildDirectory.file('outputs/apk/debug/NextOS-debug.apk')
+
+tasks.register('apktoolBuild', Exec) {
+    inputs.dir('decoded')
+    inputs.file(rootProject.file('tools/apktool.jar'))
+    outputs.file(unsigned)
+    // apktool caches inside decoded/build; -f forces a full rebuild.
+    commandLine 'java', '-jar', rootProject.file('tools/apktool.jar'), 'b', '-f',
+        '-o', unsigned.get().asFile, file('decoded')
+    doLast { delete 'decoded/build' }
+}
+
+tasks.register('zipAlign', Exec) {
+    dependsOn 'apktoolBuild'
+    inputs.file(unsigned)
+    outputs.file(aligned)
+    commandLine sdkTool('zipalign', '.exe'), '-f', '-p', '4', unsigned.get().asFile, aligned.get().asFile
+}
+
+def debugKs = layout.buildDirectory.file('debug.keystore')
+
+tasks.register('debugKeystore', Exec) {
+    outputs.file(debugKs)
+    onlyIf { !debugKs.get().asFile.exists() }
+    commandLine 'keytool', '-genkeypair', '-keystore', debugKs.get().asFile, '-storepass', 'android',
+        '-keypass', 'android', '-alias', 'androiddebugkey', '-dname', 'CN=Android Debug,O=Android,C=US',
+        '-keyalg', 'RSA', '-keysize', '2048', '-validity', '10000'
+}
+
+tasks.register('assembleDebug', Exec) {
+    dependsOn 'zipAlign', 'debugKeystore'
+    inputs.file(aligned)
+    outputs.file(output)
+    commandLine sdkTool('apksigner', '.bat'), 'sign', '--ks', debugKs.get().asFile,
+        '--ks-pass', 'pass:android', '--key-pass', 'pass:android',
+        '--out', output.get().asFile, aligned.get().asFile
+}
+
+// Release signing comes only from the environment; no key is stored in the repository.
+tasks.register('assembleRelease', Exec) {
+    dependsOn 'zipAlign'
+    def out = layout.buildDirectory.file('outputs/apk/release/NextOS-release.apk')
+    inputs.file(aligned)
+    outputs.file(out)
+    outputs.upToDateWhen { false }
+    doFirst {
+        ['NEXTOS_KEYSTORE', 'NEXTOS_KEY_ALIAS', 'NEXTOS_KEY_PASSWORD'].each {
+            if (!System.getenv(it)) throw new GradleException("Set $it to build a release APK")
+        }
+        out.get().asFile.parentFile.mkdirs()
+    }
+    commandLine sdkTool('apksigner', '.bat'), 'sign', '--ks', System.getenv('NEXTOS_KEYSTORE') ?: '',
+        '--ks-key-alias', System.getenv('NEXTOS_KEY_ALIAS') ?: '',
+        '--ks-pass', 'env:NEXTOS_KEY_PASSWORD', '--key-pass', 'env:NEXTOS_KEY_PASSWORD',
+        '--out', out.get().asFile, aligned.get().asFile
+}
+
+tasks.named('assemble') { dependsOn 'assembleDebug' }

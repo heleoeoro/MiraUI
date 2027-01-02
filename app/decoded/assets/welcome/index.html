@@ -1,0 +1,14 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>.w *{animation-play-state:paused!important}#a span,#b,button{will-change:transform,opacity}
+html,body{margin:0;height:100%;overflow:hidden;background:#fdfdfd;color:#000;font-family:sans-serif;font-weight:500;user-select:none}
+div{position:absolute;white-space:nowrap}
+#a{left:6vw;top:6.5vh;font-size:10vw}#a span{display:inline-block;opacity:0;animation:l .25s forwards}
+#b{left:5vw;top:calc(6.5vh + 11vw);font-size:13.5vw;opacity:0;animation:b .75s .95s cubic-bezier(.2,.7,.2,1) forwards}
+button{position:absolute;left:calc(50% - 9.3vw);top:calc(80.5vh - 9.3vw);width:18.6vw;height:18.6vw;border:0;border-radius:50%;background:linear-gradient(#c9c9c9,#e8e8e8);color:#fff;font-size:9vw;opacity:0;animation:r .65s 1.7s cubic-bezier(.2,.8,.2,1) forwards}
+body{transition:opacity .35s}
+@keyframes l{from{opacity:0;transform:translate(.25em,.12em)}to{opacity:1;transform:none}}
+@keyframes b{from{opacity:0;transform:translateX(-6vw)}to{opacity:1;transform:none}}
+@keyframes r{from{opacity:0;transform:translateY(16vh)}to{opacity:1;transform:none}}</style>
+<body class="w"><div id="a"></div><div id="b">NEXT OS</div><button onclick="document.body.style.opacity=0;setTimeout(()=>N.close(),350)">→</button>
+<script>[..."Welcome"].forEach((c,i)=>{let s=document.createElement('span');s.textContent=c;s.style.animationDelay=.2+i*.05+'s';document.getElementById('a').appendChild(s)})</script>
+<script>onload=()=>setTimeout(()=>requestAnimationFrame(()=>document.body.className=''),250)</script>

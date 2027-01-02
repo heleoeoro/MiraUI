@@ -1,0 +1,36 @@
+name: Build and release
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Restore release key
+        env:
+          KEY_B64: ${{ secrets.NEXTOS_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEY_B64" || { echo "Add the NEXTOS_KEYSTORE_BASE64 secret"; exit 1; }
+          echo "$KEY_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+      - name: Build
+        env:
+          NEXTOS_KEYSTORE: ${{ runner.temp }}/release.jks
+          NEXTOS_KEY_ALIAS: nextos
+          NEXTOS_KEY_PASSWORD: ${{ secrets.NEXTOS_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug assembleRelease
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v3.0-beta' }}
+        run: |
+          gh release create "$TAG" app/build/outputs/apk/release/NextOS-release.apk \
+            --target "$GITHUB_SHA" --title "NextOS 3.0-beta" \
+            --notes "Min Android 10 (API 29), target API 36, versionCode 3. Install: download the APK, allow installs from your browser, open it. Uninstall an older NextOS signed with a different key first (this erases its settings). Not yet tested on a device by the build."

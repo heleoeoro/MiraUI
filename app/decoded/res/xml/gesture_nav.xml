@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<accessibility-service android:description="@string/gesture_nav_about" android:summary="@string/gesture_nav_short" android:settingsActivity="dev.halo.launcher.settings.SettingsActivity" android:canRetrieveWindowContent="false" android:canTakeScreenshot="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

@@ -1,0 +1,25 @@
+.class public final Lrf1;
+.super Lri1;
+.source "r8-map-id-c9615fc01c028bcd2433560663a8c1590faa89912da72e15db44cd5fcc21ee87"
+
+
+# instance fields
+.field public final k:I
+
+
+# direct methods
+.method public constructor <init>(I)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Lri1;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput p1, p0, Lrf1;->k:I
+
+    .line 5
+    .line 6
+    return-void
+.end method
