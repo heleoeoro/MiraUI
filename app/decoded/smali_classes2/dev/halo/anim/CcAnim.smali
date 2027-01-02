@@ -4,6 +4,8 @@
 
 .field public final j:Ljy0;
 
+.field public static host:Ljy0;
+
 .method public constructor <init>(Ljy0;)V
     .locals 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -11,7 +13,7 @@
     return-void
 .end method
 
-.method public static wrap(Lfp1;Ljy0;)Lfp1;
+.method public static wrap(Lfp1;)Lfp1;
     .locals 2
     sget v0, Ldev/halo/anim/Cfg;->ccAmt:F
     const/4 v1, 0x0
@@ -22,7 +24,8 @@
     invoke-static {v0}, Ldev/halo/anim/Cfg;->loadTall(Landroid/content/Context;)V
     :loaded
     new-instance v0, Ldev/halo/anim/CcAnim;
-    invoke-direct {v0, p1}, Ldev/halo/anim/CcAnim;-><init>(Ljy0;)V
+    sget-object v1, Ldev/halo/anim/CcAnim;->host:Ljy0;
+    invoke-direct {v0, v1}, Ldev/halo/anim/CcAnim;-><init>(Ljy0;)V
     invoke-static {p0, v0}, Ld61;->r(Lfp1;Lar0;)Lfp1;
     move-result-object v0
     return-object v0
