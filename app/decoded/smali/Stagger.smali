@@ -208,27 +208,58 @@
 
     move-result v0
 
-    sub-float/2addr v2, v0
+    # v0 = p, this row's progress (0..1). s = smootherstep(p): no speed jump at either end
+    const/high16 v1, 0x40c00000    # 6.0f
+    mul-float/2addr v1, v0
+    const/high16 v3, 0x41700000    # 15.0f
+    sub-float/2addr v1, v3
+    mul-float/2addr v1, v0
+    const/high16 v3, 0x41200000    # 10.0f
+    add-float/2addr v1, v3
+    mul-float/2addr v1, v0
+    mul-float/2addr v1, v0
+    mul-float/2addr v1, v0
 
-    mul-float/2addr v2, v2
+    # v2 = q = distance still to travel
+    sub-float/2addr v2, v1
 
-    # v2 = how far this row still has to travel (1..0)
+    # v4 = b = p*p*(1-p), a small settle deformation, zero at both ends
+    const/high16 v4, 0x3f800000    # 1.0f
+    sub-float/2addr v4, v0
+    mul-float/2addr v4, v0
+    mul-float/2addr v4, v0
+
+    # alpha reaches full before the shape settles
+    const v3, 0x3fcccccd    # 1.6f
+    mul-float/2addr v1, v3
+    const/high16 v3, 0x3f800000    # 1.0f
+    invoke-static {v1, v3}, Ljava/lang/Math;->min(FF)F
+    move-result v1
+    invoke-virtual {p1, v1}, Lua2;->d(F)V
+
     invoke-virtual {p1}, Lua2;->b()F
     move-result v0
-    const/high16 v1, 0x43160000    # 150dp
+    const/high16 v1, 0x42dc0000    # 110dp
     mul-float/2addr v0, v1
     mul-float/2addr v0, v2
     invoke-virtual {p1, v0}, Lua2;->D(F)V
 
-    const/high16 v0, 0x3f800000    # 1.0f
-    const v1, 0x3e6147ae    # 0.22f
+    # width and height morph separately
+    const v1, 0x3e75c28f    # 0.24f
     mul-float/2addr v1, v2
-    sub-float v1, v0, v1
+    sub-float v1, v3, v1
+    const v5, 0x3e23d70a    # 0.16f
+    mul-float/2addr v5, v4
+    add-float/2addr v1, v5
     invoke-virtual {p1, v1}, Lua2;->o(F)V
-    invoke-virtual {p1, v1}, Lua2;->p(F)V
 
-    sub-float v1, v0, v2
-    invoke-virtual {p1, v1}, Lua2;->d(F)V
+    const v1, 0x3df5c28f    # 0.12f
+    mul-float/2addr v1, v2
+    sub-float v1, v3, v1
+    const v5, 0x3df5c28f    # 0.12f
+    mul-float/2addr v5, v4
+    sub-float/2addr v1, v5
+    invoke-virtual {p1, v1}, Lua2;->p(F)V
 
     sget-object v0, Lvy2;->a:Lvy2;
 
