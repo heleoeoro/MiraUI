@@ -4996,7 +4996,7 @@
     move-result p0
 
     .line 143
-    const/16 v2, 0xc8
+    const/16 v2, 0xa
 
     .line 144
     .line 145

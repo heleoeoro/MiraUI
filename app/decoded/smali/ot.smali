@@ -3698,7 +3698,7 @@
 
     .line 1765
     .line 1766
-    const/16 v2, 0xc8
+    const/16 v2, 0xa
 
     .line 1767
     .line 1768
