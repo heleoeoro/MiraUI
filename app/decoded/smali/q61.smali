@@ -492,7 +492,9 @@
     move-result v8
 
     .line 182
-    const/high16 v9, 0x43d70000    # 430.0f
+    invoke-static {}, Ldev/halo/anim/Cfg;->capLoad()V
+
+    sget v9, Ldev/halo/anim/Cfg;->capK:F
 
     .line 183
     .line 184
@@ -505,7 +507,7 @@
     .line 187
     .line 188
     .line 189
-    const v5, 0x3f3d70a4    # 0.74f
+    sget v5, Ldev/halo/anim/Cfg;->capZ:F
 
     .line 190
     .line 191

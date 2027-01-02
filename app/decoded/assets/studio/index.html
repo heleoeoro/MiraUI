@@ -40,6 +40,9 @@ h2{background:linear-gradient(100deg,#fff 40%,#7fb0ff);-webkit-background-clip:t
 .panel span{border-radius:20px;background:#ffffff2b;box-shadow:inset 0 1px 0 #ffffff40;backdrop-filter:blur(8px);position:relative}.panel span:after{content:'';position:absolute;left:14px;top:calc(50% - 11px);width:22px;height:22px;border-radius:50%;background:#fff}.panel span:nth-child(-n+2):after{background:#2f7bf6}
 .grid button{position:relative;overflow:hidden;padding-bottom:40px}.grid canvas{position:absolute;left:12px;right:12px;bottom:8px;width:calc(100% - 24px);height:28px}
 #t-prof{animation:rise .4s}
+#capbox{height:150px;position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#101a45,#3b4a80);margin-bottom:10px}
+#pill{position:absolute;left:50%;transform:translateX(-50%);background:#ffffff2e;box-shadow:inset 0 1px 0 #fff4,0 8px 22px #0007;border-radius:24px}#pill i{position:absolute;left:10px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:9px;background:#e8754a}#pill span{position:absolute;left:48px;right:16px;top:50%;height:7px;margin-top:-4px;border-radius:4px;background:#fffc}
+#cg{display:block;width:100%;touch-action:none;border-radius:16px;background:#121214}
 </style>
 <h2>Animation Studio</h2>
 <div class=seg id=tabs style="position:static;margin-bottom:10px"><button data-t=studio class=on>Animate</button><button data-t=prof>Profiles</button></div>
@@ -48,6 +51,7 @@ h2{background:linear-gradient(100deg,#fff 40%,#7fb0ff);-webkit-background-clip:t
 <div class=strip id=strip></div><input type=range id=scrub min=0 max=1200 value=0 aria-label=Timeline><div class=center><button id=replay class=on>▶ Replay</button><button id=pause>Pause</button><button id=stop>Reset view</button></div>
 <select id=cmp></select><div class=note>Drag up or down on the phone to steer it with your finger. The preview approximates the launcher.</div></div>
 <h3>Motion graph</h3><div class=card><div class=row><canvas id=g width=640 height=440></canvas><div class=note id=gnote></div></div></div>
+<h3>Lock screen capsule</h3><div class=card><div class=row><div id=capbox><div id=pill><i></i><span></span></div></div><canvas id=cg width=640 height=320></canvas><div class=note>Drag on the graph: left and right sets speed, up and down sets bounce.</div><div id=capctl></div><button id=capreset>Reset capsule</button></div></div>
 <h3>Control Center</h3><div class=card><div class=phones><div class=ph id=cc><div class=panel id=panel><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div><div class=note>Uses your pull-down style and strength below. Drag on it to pull it yourself.</div></div>
 <h3>Motion</h3><div class=card id=motion><div class=row>Timing<select id=timing></select></div></div>
 <h3>Presets</h3><div class=card><div class=row>Apply to<select id=target><option value=cur>The selected mode</option><option value=both>Open and Close</option></select></div><div class=grid id=lib></div></div>
@@ -212,4 +216,25 @@ minis.forEach(x=>io.observe(x.c));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){go();if(!mr)mr=requestAnimationFrame(mini)}});
 $('tabs').addEventListener('click',()=>setTimeout(()=>{go();if(!$('t-studio').hidden)play()},50));
 cc(1);show();play()}
+</script>
+<script>
+{const c=$('cg'),g=c.getContext('2d');let z=native(()=>app.getCapZ(),.92),k=native(()=>app.getCapK(),260),tm=0,id=0,on=false,prev=0,x=0,v=0,goal=1;
+const resp=t=>{const w=Math.sqrt(k);if(z<.999){const d=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))}if(z<1.001)return 1-Math.exp(-w*t)*(1+w*t);const s=Math.sqrt(z*z-1),r1=-w*(z-s),r2=-w*(z+s);return 1+(r2*Math.exp(r1*t)-r1*Math.exp(r2*t))/(r1-r2)};
+const X=t=>30+t*580,Y=p=>270-p*200;
+function plot(){g.clearRect(0,0,640,320);g.strokeStyle='#ffffff18';g.lineWidth=1;for(const p of[0,.5,1]){g.beginPath();g.moveTo(30,Y(p));g.lineTo(610,Y(p));g.stroke()}
+g.beginPath();for(let i=0;i<=120;i++){const t=i/120;i?g.lineTo(X(t),Y(resp(t))):g.moveTo(X(t),Y(resp(t)))}g.strokeStyle='#5b9bff';g.lineWidth=6;g.shadowColor='#2f7bf6';g.shadowBlur=16;g.stroke();g.shadowBlur=0;
+const t=Math.min(1,tm);g.fillStyle='#fff';g.beginPath();g.arc(X(t),Y(resp(t)),12,0,7);g.fill()}
+function pill(){const p=$('pill'),W=$('capbox').clientWidth;p.style.width=(W*.46+W*.46*x)+'px';p.style.height=(40+22*x)+'px';p.style.bottom=(10+62*x)+'px'}
+function step(n){if(!on||$('t-studio').hidden||document.hidden){id=0;return}const dt=Math.min(.034,(n-prev)/1000);prev=n;tm+=dt;if(tm>1.4){tm=0;goal=1-goal}
+for(let i=0;i<8;i++){v+=(k*(goal-x)-2*z*Math.sqrt(k)*v)*dt/8;x+=v*dt/8}pill();plot();id=requestAnimationFrame(step)}
+const go=()=>{if(!id&&on){prev=performance.now();id=requestAnimationFrame(step)}};
+new IntersectionObserver(e=>{on=e[0].isIntersecting;go()}).observe(c);
+$('tabs').addEventListener('click',()=>setTimeout(go,60));document.addEventListener('visibilitychange',go);
+const fmtB=q=>Math.round((1.15-q)/.65*100)+'%';
+const pz=slider($('capctl'),'Bounce',0,100,1,q=>q+'%',q=>{z=1.15-q/100*.65;native(()=>app.capZ(z));tm=0;plot()});
+const pk=slider($('capctl'),'Speed',100,700,10,q=>q,q=>{k=q;native(()=>app.capK(k));tm=0;plot()});
+const sync=()=>{pz(Math.round((1.15-z)/.65*100));pk(k);plot();pill()};
+let down=false;const drag=e=>{const r=c.getBoundingClientRect();k=Math.round(clamp(100+(e.clientX-r.left)/r.width*600,100,700,260)/10)*10;z=clamp(.5+(e.clientY-r.top)/r.height*.65,.5,1.15,.92);native(()=>app.capK(k));native(()=>app.capZ(z));tm=0;sync()};
+c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId);drag(e)};c.onpointermove=e=>down&&drag(e);c.onpointerup=c.onpointercancel=()=>down=false;
+$('capreset').onclick=()=>{z=.92;k=260;native(()=>app.capZ(z));native(()=>app.capK(k));tm=0;sync()};sync()}
 </script>

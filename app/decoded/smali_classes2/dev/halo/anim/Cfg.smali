@@ -28,6 +28,10 @@
 
 
 # direct methods
+.field public static capZ:F
+
+.field public static capK:F
+
 .field public static ccStyle:I
 
 .field public static ccAmt:F
@@ -926,4 +930,31 @@
 
     :cond_0
     return-object p0
+.end method
+
+.method public static capLoad()V
+    .locals 5
+
+    sget v0, Ldev/halo/anim/Cfg;->capK:F
+    const/4 v1, 0x0
+    cmpl-float v0, v0, v1
+    if-nez v0, :done
+    invoke-static {}, Ls80;->D()Ldev/halo/launcher/HaloApp;
+    move-result-object v0
+    const-string v1, "halo_anim"
+    const/4 v2, 0x0
+    invoke-virtual {v0, v1, v2}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+    move-result-object v0
+    const-string v1, "capZ"
+    const v2, 0x3f6b851f    # 0.92f
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getFloat(Ljava/lang/String;F)F
+    move-result v3
+    sput v3, Ldev/halo/anim/Cfg;->capZ:F
+    const-string v1, "capK"
+    const/high16 v2, 0x43820000    # 260.0f
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getFloat(Ljava/lang/String;F)F
+    move-result v3
+    sput v3, Ldev/halo/anim/Cfg;->capK:F
+    :done
+    return-void
 .end method
