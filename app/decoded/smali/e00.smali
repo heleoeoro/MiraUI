@@ -465,12 +465,17 @@
 
     .line 189
     :goto_5
-    const v0, 0x3f19999a    # 0.6f
-
-    .line 190
-    .line 191
-    .line 192
-    const/high16 v6, 0x44160000    # 600.0f
+    # touch-down: fast and firm. release: softer, small overshoot
+    const/high16 v0, 0x3f800000    # 1.0f
+    cmpg-float v0, v4, v0
+    if-gez v0, :release
+    const v0, 0x3f666666    # 0.9f
+    const v6, 0x44bb8000    # 1500.0f
+    goto :spec
+    :release
+    const v0, 0x3f11eb85    # 0.57f
+    const v6, 0x43e10000    # 450.0f
+    :spec
 
     .line 193
     .line 194
@@ -527,14 +532,9 @@
     .line 219
     .line 220
     :cond_9
-    new-instance v4, Lke;
+    new-instance v4, Ldev/halo/anim/Press;
 
-    .line 221
-    .line 222
-    const/4 p3, 0x7
-
-    .line 223
-    invoke-direct {v4, v0, p3}, Lke;-><init>(Lxo2;I)V
+    invoke-direct {v4, v0}, Ldev/halo/anim/Press;-><init>(Lxo2;)V
 
     .line 224
     .line 225
