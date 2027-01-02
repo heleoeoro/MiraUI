@@ -81,7 +81,7 @@
     aput-object v1, v0, p2
 
     :cond_1
-    invoke-static {p5, v1}, Ld61;->v(Lfp1;Lar0;)Lfp1;
+    invoke-static {p5, v1}, Ley2;->H(Lfp1;Lar0;)Lfp1;
 
     move-result-object v0
 
@@ -149,7 +149,7 @@
 .method public i(Ljava/lang/Object;)Ljava/lang/Object;
     .locals 6
 
-    check-cast p1, Lh91;
+    check-cast p1, Lua2;
 
     iget-object v0, p0, LStagger;->j:Ljy0;
 
@@ -212,29 +212,23 @@
 
     mul-float/2addr v2, v2
 
-    const/high16 v0, 0x435c0000    # 220.0f
-
-    invoke-virtual {p1, v0}, Lh91;->z(F)F
-
+    # v2 = how far this row still has to travel (1..0)
+    invoke-virtual {p1}, Lua2;->b()F
     move-result v0
+    const/high16 v1, 0x43160000    # 150dp
+    mul-float/2addr v0, v1
+    mul-float/2addr v0, v2
+    invoke-virtual {p1, v0}, Lua2;->D(F)V
 
-    mul-float/2addr v2, v0
+    const/high16 v0, 0x3f800000    # 1.0f
+    const v1, 0x3e6147ae    # 0.22f
+    mul-float/2addr v1, v2
+    sub-float v1, v0, v1
+    invoke-virtual {p1, v1}, Lua2;->o(F)V
+    invoke-virtual {p1, v1}, Lua2;->p(F)V
 
-    invoke-virtual {p1}, Lh91;->E()Lxf;
-
-    move-result-object v3
-
-    iget-object v3, v3, Lxf;->a:Ljava/lang/Object;
-
-    check-cast v3, Ld3;
-
-    invoke-virtual {v3, v1, v2}, Ld3;->y(FF)V
-
-    invoke-virtual {p1}, Lh91;->a()V
-
-    neg-float v2, v2
-
-    invoke-virtual {v3, v1, v2}, Ld3;->y(FF)V
+    sub-float v1, v0, v2
+    invoke-virtual {p1, v1}, Lua2;->d(F)V
 
     sget-object v0, Lvy2;->a:Lvy2;
 
