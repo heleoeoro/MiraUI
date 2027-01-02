@@ -22829,14 +22829,6 @@
     .line 1296
     move-result-object v20
 
-    move-object/from16 v0, p0
-
-    sput-object v0, Ldev/halo/anim/CcAnim;->host:Ljy0;
-
-    invoke-static/range {v20 .. v20}, Ldev/halo/anim/CcAnim;->wrap(Lfp1;)Lfp1;
-
-    move-result-object v20
-
     .line 1297
     new-instance v0, Lb50;
 
